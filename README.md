@@ -4,7 +4,7 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 
 **Deutsche Kurzfassung:** Kompakte Karte für den Hausmüll – Kopfzeile „Nächste Abholung: <Datum> in X Tagen", darunter je Abfallart eine farbige Icon-Kachel mit zentriertem Namen; am Vortag hebt sich die Kopfzeile in der Warnfarbe des Themes hervor; optionale Zeile „folgende Abholung: …". Funktioniert mit jedem HA-Kalender (z. B. Waste Collection Schedule).
 
-![The card on a dashboard: header with the next pickup date and countdown, colored icon tiles for each waste type](screenshot_example_01.png)
+![The card on a dashboard: header with the next pickup date and countdown, colored icon tiles for each waste type](https://raw.githubusercontent.com/werkkater/muell-kompakt-card/main/screenshot_example_01.png)
 
 ## Features
 
@@ -15,6 +15,8 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 - Reads Home Assistant's documented calendar REST API – works with **any** `calendar.*` entity, no sensor or integration coupling
 - Refreshes every 5 minutes and at midnight; theme-aware colors; keyboard accessible
 - English and German UI texts, auto-selected from your Home Assistant profile language (every text overridable)
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
@@ -40,6 +42,8 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 1. Download `muell-kompakt-card.js` and place it in `/config/www/`
 2. Settings → Dashboards → ⋯ → Resources → add `/local/muell-kompakt-card.js` as a **JavaScript module**
 3. Hard-refresh your browser
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage
 
