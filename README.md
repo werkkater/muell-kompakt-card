@@ -4,6 +4,8 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 
 **Deutsche Kurzfassung:** Kompakte Karte für den Hausmüll – Kopfzeile „Nächste Abholung: <Datum> in X Tagen", darunter je Abfallart eine farbige Icon-Kachel mit zentriertem Namen; am Vortag hebt sich die Kopfzeile in der Warnfarbe des Themes hervor; optionale Zeile „folgende Abholung: …". Funktioniert mit jedem HA-Kalender (z. B. Waste Collection Schedule).
 
+![The card on a dashboard: header with the next pickup date and countdown, colored icon tiles for each waste type](screenshot_example_01.png)
+
 ## Features
 
 - Header with the next collection date and a countdown (`today` / `tomorrow` / `in 3 days`), highlighted in the theme warning color the day before
