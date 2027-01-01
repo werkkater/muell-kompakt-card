@@ -16,7 +16,14 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 
 ## Installation
 
-### HACS (custom repository)
+### Home Assistant 2026.11+ (Marketplace)
+
+1. **Settings → Marketplace**
+2. Open the **⋯ menu → Custom repositories**
+3. Add `https://github.com/werkkater/muell-kompakt-card` as a **Dashboard** repository
+4. Search for **Müll kompakt Card** → **Install**, then hard-refresh your browser (`Ctrl`+`Shift`+`R`)
+
+### Older versions (HACS, before 2026.11)
 
 1. In HACS, open the **⋯ menu → Custom repositories**
 2. Add the repository URL, category **Lovelace**
