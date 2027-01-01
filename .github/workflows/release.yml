@@ -1,0 +1,58 @@
+name: Create release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create releases for tags that do not have one
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const tags = await github.paginate(github.rest.repos.listTags, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const releases = await github.paginate(github.rest.repos.listReleases, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const releasedTags = new Set(releases.map((r) => r.tag_name));
+
+            for (const tag of tags) {
+              if (releasedTags.has(tag.name)) continue;
+
+              let body = "Release " + tag.name.replace(/^v/, "") + ".";
+              try {
+                const tagObject = await github.rest.git.getTag({
+                  owner,
+                  repo,
+                  tag_sha: tag.commit.sha,
+                });
+                if (tagObject.data.message) body = tagObject.data.message;
+              } catch (e) {
+                core.warning("Could not read tag message for " + tag.name + ", using default body. " + e.message);
+              }
+
+              await github.rest.repos.createRelease({
+                owner,
+                repo,
+                tag_name: tag.name,
+                name: tag.name,
+                body: body,
+              });
+              core.info("Created release for " + tag.name);
+            }
