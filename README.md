@@ -16,6 +16,10 @@ A compact Home Assistant dashboard card for waste collection schedules. It shows
 
 ## Installation
 
+### One-click
+
+[![Open your Home Assistant instance and add the Müll kompakt Card repository.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=werkkater&repository=muell-kompakt-card&category=plugin)
+
 ### Home Assistant 2026.11+ (Marketplace)
 
 1. **Settings → Marketplace**
